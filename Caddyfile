@@ -1,0 +1,10 @@
+:80 {
+    root * /usr/share/caddy
+
+    # Proxy API and WebSocket requests to the backend
+    reverse_proxy /api/* /ollama/* /openai/* /v1/* /ws/* http://backend:8080
+
+    # Serve the frontend app
+    try_files {path} /index.html
+    file_server
+}
